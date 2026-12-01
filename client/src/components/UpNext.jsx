@@ -2,16 +2,16 @@ import styles from "./UpNext.module.css"
 
 
 const nextProject = {
-  name: "Marketplace",
-  description: "Sellers list their products, buyers browse and purchase.",
+  name: "Cafe POS (in progress)",
+  description: "A billing and order system for cafes, with tables, kitchen tickets, GST bills, payments and sales reports, plus AI features like a sales assistant and an invoice scanner",
   steps: [
-    { text: "Plan the features", done: false },
-    { text: "Build the frontend", done: false },
-    { text: "Build the backend", done: false },
+    { text: "Plan the features", done: true },
+    { text: "Build the frontend(in progress)", done: false },
+    { text: "Build the backend(in progress)", done: false },
     { text: "Ship it live", done: false },
   ]
 }
-const learningNext = ["TypeScript", "Next.js"];
+const learningNext = ["TypeScript", "Next.js", "PostgreSQL", "Prisma"];
 
 
 
