@@ -1,19 +1,19 @@
-import styles from "./Skills.module.css"
+import styles from "./Skills.module.css";
 
 const skills = [
-  { name: "HTML", color: "" },
-  { name: "CSS", color: "" },
-  { name: "JavaScript", color: "blue" },
-  { name: "Tailwind", color: "" },
-  { name: "React", color: "yellow" },
-  { name: "Node.js", color: "" },
-  { name: "Express", color: "blue" },
-  { name: "MongoDB", color: "" },
-  { name: "Git & GitHub", color: "yellow" },
+    { name: "HTML", color: "" },
+    { name: "CSS", color: "" },
+    { name: "JavaScript", color: "blue" },
+    { name: "Tailwind", color: "" },
+    { name: "React", color: "yellow" },
+    { name: "Node.js", color: "" },
+    { name: "Express", color: "blue" },
+    { name: "MongoDB", color: "" },
+    { name: "Git & GitHub", color: "yellow" },
 ]
 
 
-function Skills(){
+function Skills() {
 
     return (
         <section id="skills" className={`section ${styles.skills}`}>
