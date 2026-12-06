@@ -1,25 +1,28 @@
-import jwt from "jsonwebtoken"
-
-
+import jwt from "jsonwebtoken";
 
 function protect(req, res, next) {
-    const authHeader = req.headers.authorization
+  const authHeader = req.headers.authorization;
 
-    if(!authHeader || !authHeader.startsWith("Bearer ")){
-        return res.status(401).json({message: "Not authorised"})
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Not authorised" });
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ["HS256"],
+    });
+
+    if (decoded.role !== "admin") {
+      return res.status(403).json({ message: "Admin only" });
     }
 
-    const token = authHeader.split(" ")[1]
-    try {
-        const decode = jwt.verify(token, process.env.JWT_SECRET)
-        if(decode.role !== "admin"){
-            return res.status(403).json({message: "Admin only"})
-        }
-        next()
-    } catch (error) {
-        console.error(error)
-        return res.status(401).json({message: "Invalid or expired token"})
-    }
+    req.admin = decoded;
+    next();
+  } catch {
+    return res.status(401).json({ message: "Invalid or expired token" });
+  }
 }
 
-export default protect
+export default protect;
